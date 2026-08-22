@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -14,12 +13,11 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-brand-100 bg-white/90 backdrop-blur">
       <div className="container-page flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => setOpen(false)}>
-          <Image
+          <img
             src="/logo.png"
             alt={site.name}
             width={516}
             height={216}
-            priority
             className="h-10 w-auto sm:h-12"
           />
         </Link>
