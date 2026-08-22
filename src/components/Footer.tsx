@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { nav, site } from "@/lib/site-data";
 
@@ -10,7 +9,7 @@ export function Footer() {
       <div className="container-page py-14 grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <div className="inline-block rounded-lg bg-white p-2.5">
-            <Image
+            <img
               src="/logo.png"
               alt={site.name}
               width={516}
