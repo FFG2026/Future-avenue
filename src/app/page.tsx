@@ -12,7 +12,7 @@ import { LeafBadgeIcon } from "@/components/VanIcon";
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-950">
+     <section className="relative overflow-hidden bg-brand-950">
   <div
     className="pointer-events-none absolute inset-0 opacity-20"
     style={{
@@ -20,29 +20,52 @@ export default function Home() {
         "radial-gradient(circle at 15% 20%, var(--brand-400) 0%, transparent 45%), radial-gradient(circle at 85% 0%, var(--brand-500) 0%, transparent 40%)",
     }}
   />
-  <div className="container-page relative grid gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-28">
-    <div className="order-2 lg:order-1">
+
+  {/* Desktop: full-bleed van photo on the right, blended into the green */}
+<div
+  className="pointer-events-none absolute inset-0 opacity-20"
+  style={{
+    backgroundImage:
+      "radial-gradient(circle at 15% 20%, var(--brand-400) 0%, transparent 45%), radial-gradient(circle at 85% 0%, var(--brand-500) 0%, transparent 40%)",
+  }}
+/>
+    <div
+      className="absolute inset-0"
+      style={{
+        backgroundImage:
+          "linear-gradient(to right, var(--brand-950) 0%, rgba(15,35,19,0.88) 14%, rgba(15,35,19,0.4) 32%, transparent 58%)",
+      }}
+    />
+  </div>
+
+  {/* Mobile/tablet: van photo stacked above the text, fading into the green */}
+  <div className="relative lg:hidden">
+    <img
+      src="/hero-van.webp"
+      alt="Future Avenue branded van on the road"
+      className="h-56 w-full object-cover sm:h-80"
+    />
+    <div
+      className="absolute inset-0"
+      style={{
+        backgroundImage:
+          "linear-gradient(to bottom, transparent 35%, var(--brand-950) 100%)",
+      }}
+    />
+  </div>
+
+  <div className="container-page relative py-10 sm:py-14 lg:py-32">
+    <div className="max-w-xl">
       <Eyebrow>Van &amp; Vehicle Hire in Kent</Eyebrow>
       <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
         {site.tagline}
       </h1>
-      <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-200">
+      <p className="mt-5 text-lg leading-relaxed text-brand-200">
         {site.description}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <PrimaryButton href="/new-inventory">View Inventory</PrimaryButton>
         <SecondaryButton href="/contact">Get in Touch</SecondaryButton>
-      </div>
-    </div>
-    <div className="order-1 lg:order-2">
-      <div className="overflow-hidden rounded-3xl shadow-2xl shadow-black/30 ring-1 ring-white/10">
-        <img
-          src="/hero-van.webp"
-          alt="Future Avenue branded van on the road"
-          width={746}
-          height={624}
-          className="h-full w-full object-cover"
-        />
       </div>
     </div>
   </div>
