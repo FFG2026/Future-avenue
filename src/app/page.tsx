@@ -13,55 +13,40 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-brand-950">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 20%, var(--brand-400) 0%, transparent 45%), radial-gradient(circle at 85% 0%, var(--brand-500) 0%, transparent 40%)",
-          }}
+  <div
+    className="pointer-events-none absolute inset-0 opacity-20"
+    style={{
+      backgroundImage:
+        "radial-gradient(circle at 15% 20%, var(--brand-400) 0%, transparent 45%), radial-gradient(circle at 85% 0%, var(--brand-500) 0%, transparent 40%)",
+    }}
+  />
+  <div className="container-page relative grid gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-28">
+    <div className="order-2 lg:order-1">
+      <Eyebrow>Van &amp; Vehicle Hire in Kent</Eyebrow>
+      <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        {site.tagline}
+      </h1>
+      <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-200">
+        {site.description}
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <PrimaryButton href="/new-inventory">View Inventory</PrimaryButton>
+        <SecondaryButton href="/contact">Get in Touch</SecondaryButton>
+      </div>
+    </div>
+    <div className="order-1 lg:order-2">
+      <div className="overflow-hidden rounded-3xl shadow-2xl shadow-black/30 ring-1 ring-white/10">
+        <img
+          src="/hero-van.webp"
+          alt="Future Avenue branded van on the road"
+          width={746}
+          height={624}
+          className="h-full w-full object-cover"
         />
-        <div className="container-page relative py-20 sm:py-28">
-          <Eyebrow>Van &amp; Vehicle Hire in Kent</Eyebrow>
-          <h1 className="mt-5 max-w-3xl text-balance text-4xl font-bold tracking-tight text-white sm:text-6xl">
-            {site.tagline}
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-200">
-            {site.description}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <PrimaryButton href="/new-inventory">View Inventory</PrimaryButton>
-            <SecondaryButton href="/contact">Get in Touch</SecondaryButton>
-          </div>
-        </div>
-      </section>
-
-      <BrandStrip />
-
-      <section className="py-20 sm:py-24">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="Why Future Avenue"
-            title="Hire made simple, from booking to drop-off"
-            description="A local, hands-on team backing every vehicle we put on the road."
-          />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {whyChooseUs.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-brand-100 bg-white p-6"
-              >
-                <LeafBadgeIcon className="h-8 w-8 text-brand-500" />
-                <h3 className="mt-4 font-semibold text-brand-950">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-700/80">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      </div>
+    </div>
+  </div>
+</section>
 
       <section className="bg-sand-50 py-20 sm:py-24">
         <div className="container-page">
