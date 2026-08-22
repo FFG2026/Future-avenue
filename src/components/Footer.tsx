@@ -9,13 +9,13 @@ export function Footer() {
       <div className="container-page py-14 grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <div className="inline-block rounded-lg bg-white p-2.5">
-            <img
-              src="/logo.png"
-              alt={site.name}
-              width={516}
-              height={216}
-              className="h-9 w-auto"
-            />
+<img
+  src="/logo.webp"
+  alt={site.name}
+  width={1000}
+  height={659}
+  className="h-9 w-auto"
+/>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-200">
             {site.description}
