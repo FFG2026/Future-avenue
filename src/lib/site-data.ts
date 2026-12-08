@@ -14,6 +14,7 @@ export const nav = [
   { href: "/new-inventory", label: "New Inventory" },
   { href: "/pre-owned", label: "Pre-Owned" },
   { href: "/financing", label: "Financing" },
+  { href: "/software", label: "Software" },
   { href: "/contact", label: "Contact" },
 ];
 

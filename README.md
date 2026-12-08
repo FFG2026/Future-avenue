@@ -1,6 +1,6 @@
 # Future Avenue Limited — website
 
-Rebuilt marketing site for Future Avenue Limited (van & vehicle hire in Kent). Next.js 16 (App Router) + Tailwind CSS 4, statically generated, no backend/database.
+Rebuilt marketing site for Future Avenue Limited (van & vehicle hire in Kent). Next.js 16 (App Router) + Tailwind CSS 4, statically generated, with one small server route for the software interest form (see below).
 
 ## Pages
 
@@ -9,8 +9,26 @@ Rebuilt marketing site for Future Avenue Limited (van & vehicle hire in Kent). N
 - `/pre-owned` — Pre-owned vehicles
 - `/financing` — Vehicle finance
 - `/contact` — Contact details, map, enquiry form
+- `/software` — "Coming soon" software showcase (six tools, indicative prices, demand test)
+- `/software/<slug>` — Interactive front-end-only demos on sample data
+- `/software/admin` — Password-protected list of "I want this" submissions with a count per tool
 
 All copy and contact details live in `src/lib/site-data.ts` — edit that file to update the address, email, vehicle categories/brands, or "why choose us" points without touching the page layouts.
+
+## Software showcase and interest form
+
+The demos in `src/components/software/demos/` are front-end only: sample data, no real sending, no third-party calls. Tool names, pitches and indicative prices live in `src/lib/software-data.ts`.
+
+The "I want this" form posts to `src/app/api/software/interest/route.ts` (server-side validation, honeypot field, in-memory plus database-backed rate limit) and saves to a Supabase table through its REST API. To enable saving in production:
+
+1. Run `supabase/software_interest.sql` in the Supabase SQL editor.
+2. Set these environment variables in Vercel (see `.env.example`):
+   - `SUPABASE_URL`: the project URL
+   - `SUPABASE_SERVICE_ROLE_KEY`: the service role key (server only, never expose to the browser)
+   - `SOFTWARE_ADMIN_PASSWORD`: password for `/software/admin`
+   - `INTEREST_HASH_SALT` (optional): random string used when hashing IPs for rate limiting
+
+Without the Supabase variables, local development (`npm run dev`) falls back to a git-ignored `.data/software-interest.json` file; production returns a friendly error instead of saving.
 
 ## Getting started locally
 

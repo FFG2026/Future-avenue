@@ -22,9 +22,11 @@ export function Header() {
 />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {nav.map((item) => {
-            const active = pathname === item.href;
+            const active =
+              pathname === item.href ||
+              (item.href !== "/" && pathname.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}
@@ -41,7 +43,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link
             href="/contact"
             className="inline-flex items-center rounded-full bg-brand-400 px-5 py-2.5 text-sm font-semibold text-brand-950 shadow-sm transition-colors hover:bg-brand-300"
@@ -52,7 +54,7 @@ export function Header() {
 
         <button
           type="button"
-          className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-brand-900"
+          className="lg:hidden inline-flex items-center justify-center rounded-md p-2 text-brand-900"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -78,7 +80,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-brand-100 bg-white">
+        <div className="lg:hidden border-t border-brand-100 bg-white">
           <nav className="container-page flex flex-col py-3">
             {nav.map((item) => (
               <Link
@@ -86,7 +88,8 @@ export function Header() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-md px-3 py-3 text-base font-semibold ${
-                  pathname === item.href
+                  pathname === item.href ||
+                  (item.href !== "/" && pathname.startsWith(`${item.href}/`))
                     ? "bg-brand-50 text-brand-800"
                     : "text-brand-900"
                 }`}
